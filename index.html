@@ -164,6 +164,23 @@
     .substack-embed { display: flex; justify-content: center; margin: 0 auto 20px; }
     .substack-embed iframe { max-width: 100%; }
 
+    /* SOCIAL FOLLOW STRIP */
+    .social-follow { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 60px; }
+    .social-follow-inner { max-width: 1400px; margin: 0 auto; }
+    .social-follow h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 2px; text-align: center; margin-bottom: 36px; }
+    .social-follow h3 span { color: var(--green); }
+    .social-follow-cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .social-card { display: flex; align-items: center; gap: 16px; padding: 20px 28px; background: var(--card); border: 1px solid var(--border); border-radius: 4px; text-decoration: none; transition: transform 0.2s, border-color 0.2s; min-width: 220px; }
+    .social-card:hover { transform: translateY(-4px); border-color: rgba(0,255,135,0.4); }
+    .social-card-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .social-card-icon.yt { background: rgba(255,0,0,0.12); }
+    .social-card-icon.fb { background: rgba(24,119,242,0.12); }
+    .social-card-icon.ss { background: rgba(0,255,135,0.12); }
+    .social-card-text { display: flex; flex-direction: column; gap: 3px; }
+    .social-card-platform { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .social-card-handle { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--text); }
+    .social-card:hover .social-card-handle { color: var(--green); }
+
     /* QR SECTION */
     .qr-section { background: var(--dark); border-top: 1px solid var(--border); padding: 80px 60px; }
     .qr-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
@@ -211,13 +228,17 @@
       nav { padding: 0 20px; }
       .nav-links { display: none; }
       .hero-left { padding: 60px 24px; }
-      .latest, .podcast-section, .newsletter { padding: 60px 24px; }
+      .latest, .podcast-section, .newsletter, .social-follow { padding: 60px 24px; }
       .posts-grid { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; gap: 32px; }
       footer { padding: 40px 24px; }
       .newsletter-form { flex-direction: column; }
       .newsletter-form input { border-right: 1px solid var(--border); border-radius: 2px; border-bottom: none; }
       .newsletter-form button { border-radius: 2px; }
+      .social-follow-cards { flex-direction: column; align-items: stretch; }
+      .social-card { min-width: unset; }
+      .qr-inner { flex-direction: column; text-align: center; }
+      .qr-text p { max-width: 100%; }
     }
   </style>
 </head>
@@ -316,6 +337,49 @@
     </div>
   </section>
 
+  <!-- SOCIAL FOLLOW STRIP -->
+  <section class="social-follow">
+    <div class="social-follow-inner">
+      <h3>Follow <span>PitchFC</span></h3>
+      <div class="social-follow-cards">
+        <a href="https://www.youtube.com/@PitchFc" target="_blank" class="social-card">
+          <div class="social-card-icon yt">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" fill="#FF0000"/>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/>
+            </svg>
+          </div>
+          <div class="social-card-text">
+            <span class="social-card-platform">YouTube</span>
+            <span class="social-card-handle">PitchFC</span>
+          </div>
+        </a>
+        <a href="https://www.facebook.com/PitchFcFootball/" target="_blank" class="social-card">
+          <div class="social-card-icon fb">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+            </svg>
+          </div>
+          <div class="social-card-text">
+            <span class="social-card-platform">Facebook</span>
+            <span class="social-card-handle">PitchFC Football</span>
+          </div>
+        </a>
+        <a href="https://pitchfc.substack.com" target="_blank" class="social-card">
+          <div class="social-card-icon ss">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" fill="#00FF87"/>
+            </svg>
+          </div>
+          <div class="social-card-text">
+            <span class="social-card-platform">Substack</span>
+            <span class="social-card-handle">pitchfc.substack.com</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- QR CODE SECTION -->
   <section class="qr-section">
     <div class="qr-inner">
@@ -356,21 +420,36 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Connect</h4>
+          <h4>Follow Us</h4>
           <ul>
-            <li><a href="javascript:void(0)">Twitter / X</a></li>
-            <li><a href="javascript:void(0)">Instagram</a></li>
-            <li><a href="javascript:void(0)">YouTube</a></li>
-            <li><a href="https://pitchfc.substack.com" target="_blank">Contact</a></li>
+            <li><a href="https://www.youtube.com/@PitchFc" target="_blank">YouTube</a></li>
+            <li><a href="https://www.facebook.com/PitchFcFootball/" target="_blank">Facebook</a></li>
+            <li><a href="https://pitchfc.substack.com" target="_blank">Substack</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>© 2025 <span>PitchFC</span> · Powered by Substack</p>
         <div class="social-links">
-          <a href="javascript:void(0)">𝕏</a>
-          <a href="javascript:void(0)">in</a>
-          <a href="javascript:void(0)">▶</a>
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@PitchFc" target="_blank" title="YouTube" aria-label="PitchFC on YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--dark)"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/PitchFcFootball/" target="_blank" title="Facebook" aria-label="PitchFC on Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <!-- Substack -->
+          <a href="https://pitchfc.substack.com" target="_blank" title="Substack" aria-label="PitchFC on Substack">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
@@ -381,7 +460,6 @@
     const SUBSTACK_FEED = 'https://pitchfc.substack.com/feed';
     const PODCAST_FEED = 'https://pitchfc.substack.com/podcast';
 
-    // Cache buster — forces fresh fetch every time
     const BUST = () => `&_=${Date.now()}`;
 
     const PROXIES = [
@@ -398,37 +476,25 @@
           const el = item.querySelector(tag);
           return el ? el.textContent.trim() : '';
         };
-
-        // Extract thumbnail from multiple possible locations in RSS
         const extractThumbnail = () => {
-          // 1. media:content or media:thumbnail
           const mediaContent = item.querySelector('content') || item.querySelector('thumbnail');
           if (mediaContent && mediaContent.getAttribute('url')) return mediaContent.getAttribute('url');
-
-          // 2. enclosure image
           const enclosure = item.querySelector('enclosure');
           if (enclosure) {
             const encType = enclosure.getAttribute('type') || '';
             if (encType.startsWith('image')) return enclosure.getAttribute('url');
           }
-
-          // 3. First image tag inside content:encoded or description
           const contentEl = item.querySelector('encoded') || item.querySelector('description');
           if (contentEl) {
             const imgMatch = contentEl.textContent.match(/<img[^>]+src=["']([^"']+)["']/i);
             if (imgMatch) return imgMatch[1];
           }
-
-          // 4. itunes:image
           const itunesImg = item.querySelector('image');
           if (itunesImg && itunesImg.getAttribute('href')) return itunesImg.getAttribute('href');
-
           return '';
         };
-
         const enclosure = item.querySelector('enclosure');
         const duration = item.querySelector('duration');
-
         return {
           title: get('title'),
           link: get('link'),
@@ -460,36 +526,28 @@
             if (wrapper.contents) return parseXML(wrapper.contents);
             continue;
           }
-          if (i === 2) {
-            return parseXML(text);
-          }
-        } catch (e) {
-          continue;
-        }
+          if (i === 2) { return parseXML(text); }
+        } catch (e) { continue; }
       }
       return { items: [] };
     }
 
-    // Format date
     function formatDate(dateStr) {
       const d = new Date(dateStr);
       return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
-    // Strip HTML tags
     function stripHtml(html) {
       const tmp = document.createElement('div');
       tmp.innerHTML = html;
       return tmp.textContent || tmp.innerText || '';
     }
 
-    // Truncate text
     function truncate(str, n) {
       const clean = stripHtml(str);
       return clean.length > n ? clean.slice(0, n) + '...' : clean;
     }
 
-    // BG gradients for cards
     const gradients = [
       'linear-gradient(135deg,#0d2a1a,#051008)',
       'linear-gradient(135deg,#1a1a0d,#0d0d05)',
@@ -499,13 +557,11 @@
       'linear-gradient(135deg,#0d1a0d,#05100a)'
     ];
 
-    // Load blog posts
     async function loadPosts() {
       try {
         const data = await fetchFeed(SUBSTACK_FEED);
         const posts = data.items || [];
         const grid = document.getElementById('posts-grid');
-
         if (!posts.length) {
           grid.innerHTML = `<div style="color:var(--muted);padding:40px;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:13px">
             No posts found yet — make sure posts are published as <strong style="color:var(--green)">Everyone</strong> (not subscribers only) on Substack.
@@ -513,8 +569,6 @@
           </div>`;
           return;
         }
-
-        // Hero featured post (first post)
         const featured = posts[0];
         document.getElementById('hero-featured-container').innerHTML = `
           <a href="${featured.link}" target="_blank" class="hero-featured">
@@ -530,8 +584,6 @@
             </div>
             <div class="hero-featured-arrow">→</div>
           </a>`;
-
-        // Posts grid
         grid.innerHTML = posts.slice(0, 6).map((post, i) => `
           <a href="${post.link}" target="_blank" class="post-card">
             <div class="post-card-img" style="background:${gradients[i % gradients.length]}">
@@ -550,26 +602,21 @@
               <span class="read-link">Read on Substack →</span>
             </div>
           </a>`).join('');
-
-        // Animate cards in
         setTimeout(() => {
           document.querySelectorAll('.post-card').forEach((el, i) => {
             setTimeout(() => el.classList.add('visible'), i * 100);
           });
         }, 100);
-
       } catch (err) {
         document.getElementById('posts-grid').innerHTML = `<div class="loading">Could not load posts — <a href="${SUBSTACK_URL}" style="color:var(--green)">visit Substack directly</a></div>`;
       }
     }
 
-    // Load podcast episodes — uses dedicated podcast RSS feed only
     async function loadEpisodes() {
       try {
         const data = await fetchFeed(PODCAST_FEED);
         const episodes = data.items || [];
         const list = document.getElementById('episodes-list');
-
         if (!episodes.length) {
           list.innerHTML = `<div style="color:var(--muted);padding:20px;font-family:'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;font-size:13px">
             No podcast episodes yet — upload episodes on Substack to see them here.
@@ -577,38 +624,25 @@
           </div>`;
           return;
         }
-
         list.innerHTML = episodes.slice(0, 4).map((ep, i) => `
           <a href="${ep.link}" target="_blank" class="episode-card">
             <div class="episode-num">0${i + 1}</div>
             <div class="episode-info">
               <h4>${ep.title}</h4>
-              <div class="episode-meta">
-                🎧 Listen · ${formatDate(ep.pubDate)}${ep.itunes_duration ? ' · ' + ep.itunes_duration : ''}
-              </div>
+              <div class="episode-meta">🎧 Listen · ${formatDate(ep.pubDate)}${ep.itunes_duration ? ' · ' + ep.itunes_duration : ''}</div>
             </div>
             <div class="episode-play">▶</div>
           </a>`).join('');
-
         setTimeout(() => {
           document.querySelectorAll('.episode-card').forEach((el, i) => {
             setTimeout(() => el.classList.add('visible'), i * 100);
           });
         }, 200);
-
       } catch (err) {
         document.getElementById('episodes-list').innerHTML = `<div class="loading">Could not load episodes — <a href="${SUBSTACK_URL}/podcast" style="color:var(--green)">listen on Substack</a></div>`;
       }
     }
 
-    // Newsletter subscribe
-    function handleSubscribe(e) {
-      e.preventDefault();
-      const email = e.target.querySelector('input').value;
-      window.open(`${SUBSTACK_URL}/subscribe?email=${encodeURIComponent(email)}`, '_blank');
-    }
-
-    // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         const target = document.querySelector(a.getAttribute('href'));
@@ -616,7 +650,6 @@
       });
     });
 
-    // Init
     loadPosts();
     loadEpisodes();
   </script>
